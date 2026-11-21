@@ -56,5 +56,112 @@ int main() {
     area = length * width;
     puts("");
     printf("The area of the rectangle is %d.\n", area);
+    printf("the size of int is %zu.\n", sizeof(int));
+
+    char a = 65, b = 66, c = 67;
+    printf("Character a is: %c\n", a);
+    printf("The digital representation of %c is %d\n", a, a);
+    printf("%c\n", b);
+    printf("%c\n", c);
+
+    char myText[] = "Hello";
+    printf("%s\n", myText);
+
+    char test[] = "\%s is \%s";
+    printf("%s\n", test);
+
+    double number = 00.88;
+    printf("%lf\n", number);
+    float numberf = 11111111.88;
+    printf("%f\n", numberf);
+
+    // C Data Types - Numbers
+    float f1 = 35e3;
+    double d1 = 12E4;
+
+    printf("%f\n", f1);
+    printf("%lf\n", d1);
+
+    // Decimal precision
+    float myFloatNum = 3.5;
+    double myDoubleNum = 19.99;
+
+    printf("%f\n", myFloatNum);
+    printf("%lf\n", myDoubleNum);
+
+    printf("%.1f\n", myFloatNum);
+    printf("%.2f\n", myFloatNum);
+    printf("%.4f\n", myFloatNum);
+    printf("%.0f\n", myFloatNum);
+    printf("%.0f\n", 3.14159);
+
+    int items = 50;
+    float cost_per_item = 9.99;
+    float total_cost = items * cost_per_item;
+    char currency = '$';
+
+    printf("Number of items: %d\n", items);
+    printf("Cost per item: %c %.2f\n", currency, cost_per_item);
+    printf("Total cost = %c %.2f\n", currency, total_cost);
+
+    // extended type
+    int normalInt = 1000;
+    double normalDouble = 3.14;
+    short int small = -100;
+    unsigned int count = 25;
+    long int big = 123456790;
+    long long int veryBig = 922337036854775807;
+    unsigned long long int huge = 18446744073709551615U;
+    long double precise = 3.141592653589793238L;
+
+    printf("Normal int: %d\n", normalInt);
+    printf("Normal double: %lf\n", normalDouble);
+    printf("Small: %hd\n", small);
+    printf("Count: %u\n", count);
+    printf("Big: %ld\n", big);
+    printf("Very Big: %lld\n", veryBig);
+    printf("Huge: %llu\n", huge);
+    printf("Precision: %.18Lf\n", precise);
+
+    // sizeof
+    printf("The size of int is [%zu].\n", sizeof(int));
+    printf("The size of float is [%zu].\n", sizeof(float));
+    printf("The size of double is [%zu].\n", sizeof(double));
+    printf("The size of char is [%zu].\n", sizeof(char));
+    printf("The size of short int is [%zu].\n", sizeof(short int));
+    printf("The size of unsigned int is [%zu].\n", sizeof(unsigned int));
+    printf("The size of long int is [%zu].\n", sizeof(long int));
+    printf("The size of long long int is [%zu].\n", sizeof(long long int));
+    printf("The size of unsigned long long int is [%zu].\n",
+           sizeof(unsigned long long int));
+    printf("The size of long double is [%zu].\n", sizeof(long double));
+
+    x = 5;
+    y = 2;
+    int result = x / y;
+    float result_float = (float)x / y;
+    printf("%d\n", result);
+    printf("%f\n", result_float);
+
+    float myFloat = 9;
+    printf("%f", myFloat);
+
+    int myInt = 9.99;
+    printf("%d\n", myInt);
+
+    int maxScore = 500;
+    int userScore = 423;
+    float percentage = (float)userScore / maxScore * 100.0;
+    printf("User's percentage is %.2f\n", percentage);
+
+    // C Constant done
+    const int MYNUM = 15;
+    printf("%d\n", MYNUM);
+
+    const int MINUTESPERHOUR = 60;
+    const int MONTHSINYEAR = 12;
+
+    // Below should be C Operators
+
     return 0;
 }
