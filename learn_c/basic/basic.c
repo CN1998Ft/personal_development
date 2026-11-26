@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdio.h>
 
 int main() {
@@ -162,6 +163,84 @@ int main() {
     const int MONTHSINYEAR = 12;
 
     // Below should be C Operators
+    int myNum = 100 + 50;
+    int sum1 = 100 + 50;
+    printf("The sum1 is %d.\n", sum1);
+    int sum2 = sum1 + 250;
+    printf("The sum2 is %d.\n", sum2);
+    int sum3 = sum2 + sum2;
+    printf("The sum3 is %d.\n", sum3);
+
+    // post and pre increment
+    z = 10;
+    printf("Pre-increment of z is: %d.\n", ++z);
+    printf("z now is: %d.\n", z);
+    z = 10;
+    printf("Post-increment of z is: %d.\n", z++);
+    printf("z now is: %d.\n", z);
+    // another example
+    x = 5;
+    y = ++x;
+    printf("x is %d, and y is %d\n", x, y);
+    a = 5;
+    b = a++;
+    printf("a is %d, and b is %d\n", a, b);
+
+    x = 10;
+    x += 5;
+    printf("x is %d\n", x);
+
+    x = 5;
+    printf("&= 3 of x is: %d\n", x &= 3);
+    x = 5;
+    printf("|= 3 of x is: %d\n", x |= 3);
+    x = 5;
+    printf("^= 3 of x is: %d\n", x ^= 3);
+    x = 5;
+    printf(">>= 3 of x is: %d\n", x >>= 3);
+    x = 5; // 5 = 101; 3 = 011; 5 <<= 3 = 101000
+    printf("<<= 3 of x is: %d\n", x <<= 3);
+
+    x = 5;
+    y = 3;
+    printf("5 bigger than 3: [%d]\n", x > y);
+
+    a = 1;
+    b = 1;
+    printf("a && b: %d\n", a && b);
+    printf("a || b: %d\n", a || b);
+    printf("!a: %d\n", !a);
+
+    int result1 = 10 - 2 + 5;   // 13
+    int result2 = 10 - (2 + 5); // 3
+    printf("result 1 is: %d\n", result1);
+    printf("result 2 is: %d\n", result2);
+
+    bool isProgrammingFun = true;
+    bool isFishTasty = false;
+    printf("Is programming fun: [%d]\n", isProgrammingFun);
+    printf("Is fish tasty: [%d]\n", isFishTasty);
+    printf("10 is bigger than 9: [%d]\n", 10 > 9);
+    printf("10 is equal to 10: [%d]\n", 10 == 10);
+    printf("10 is equal to 15: [%d]\n", 10 == 15);
+    printf("5 is equal to 55: [%d]\n", 5 == 55);
+    bool isHamburgerTasty = true;
+    bool isPizzaTasty = true;
+    printf("Both Hamburger and Pizza are tasty: [%d]\n",
+           isHamburgerTasty == isPizzaTasty);
+
+    bool isGreater = x > y;
+    printf("x is %d, and y is %d, and x is bigger than y: [%d]\n", x, y,
+           isGreater);
+    int myAge = 25;
+    int votingAge = 18;
+    bool canVote = myAge >= votingAge;
+    if (canVote) {
+        printf("Old enough to vote!");
+    } else {
+        printf("Not old enough to vote!");
+    }
+    // Below should be C if..else
 
     return 0;
 }
