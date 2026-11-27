@@ -1,7 +1,8 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-int main() {
+int main()
+{
     printf("Hellow World!\nI'm Learning C now!\nAnd this is Awesome!\n");
     printf("Below is the pyramid\n");
     printf("   *\n");
@@ -9,25 +10,25 @@ int main() {
     printf(" *****\n");
     printf("*******\n");
 
-    int myValue = 15;
-    int sum = myValue + 25;
+    int   myValue    = 15;
+    int   sum        = myValue + 25;
     float floatValue = 15.0;
-    char myChar = 'F';
+    char  myChar     = 'F';
     printf("My value is the %d and float value is %f. The character is: %c\n",
            myValue, floatValue, myChar);
     printf("The sum of the integer is: %d.\n", sum);
 
     // Swap value method 1
     int temp;
-    temp = myValue;
+    temp    = myValue;
     myValue = sum;
-    sum = temp;
+    sum     = temp;
     printf("The swapped value of myValue: %d, and swapped value of sum: %d.\n",
            myValue, sum);
 
     // swap value method 2 using xor
     myValue = myValue ^ sum;
-    sum = myValue ^ sum;
+    sum     = myValue ^ sum;
     myValue = myValue ^ sum;
     printf("The swapped back value of myValue: %d, and swapped back value of "
            "sum: %d.\n",
@@ -40,10 +41,10 @@ int main() {
     int x1 = 50, y1 = 50, z1 = 25;
     printf("x1 is %d, y1 is %d, z1 is %d.\n", x1, y1, z1);
 
-    int studentID = 15;
-    int studentAge = 23;
-    float studentFee = 75.25;
-    char studentGrade = 'B';
+    int   studentID    = 15;
+    int   studentAge   = 23;
+    float studentFee   = 75.25;
+    char  studentGrade = 'B';
 
     puts("");
     printf("Student ID: %d\n", studentID);
@@ -52,7 +53,7 @@ int main() {
     printf("Student Grade: %c\n", studentGrade);
 
     int length = 4;
-    int width = 6;
+    int width  = 6;
     int area;
     area = length * width;
     puts("");
@@ -77,14 +78,14 @@ int main() {
     printf("%f\n", numberf);
 
     // C Data Types - Numbers
-    float f1 = 35e3;
+    float  f1 = 35e3;
     double d1 = 12E4;
 
     printf("%f\n", f1);
     printf("%lf\n", d1);
 
     // Decimal precision
-    float myFloatNum = 3.5;
+    float  myFloatNum  = 3.5;
     double myDoubleNum = 19.99;
 
     printf("%f\n", myFloatNum);
@@ -96,24 +97,24 @@ int main() {
     printf("%.0f\n", myFloatNum);
     printf("%.0f\n", 3.14159);
 
-    int items = 50;
+    int   items         = 50;
     float cost_per_item = 9.99;
-    float total_cost = items * cost_per_item;
-    char currency = '$';
+    float total_cost    = items * cost_per_item;
+    char  currency      = '$';
 
     printf("Number of items: %d\n", items);
     printf("Cost per item: %c %.2f\n", currency, cost_per_item);
     printf("Total cost = %c %.2f\n", currency, total_cost);
 
     // extended type
-    int normalInt = 1000;
-    double normalDouble = 3.14;
-    short int small = -100;
-    unsigned int count = 25;
-    long int big = 123456790;
-    long long int veryBig = 922337036854775807;
-    unsigned long long int huge = 18446744073709551615U;
-    long double precise = 3.141592653589793238L;
+    int                    normalInt    = 1000;
+    double                 normalDouble = 3.14;
+    short int              small        = -100;
+    unsigned int           count        = 25;
+    long int               big          = 123456790;
+    long long int          veryBig      = 922337036854775807;
+    unsigned long long int huge         = 18446744073709551615U;
+    long double            precise      = 3.141592653589793238L;
 
     printf("Normal int: %d\n", normalInt);
     printf("Normal double: %lf\n", normalDouble);
@@ -139,7 +140,9 @@ int main() {
 
     x = 5;
     y = 2;
+
     int result = x / y;
+
     float result_float = (float)x / y;
     printf("%d\n", result);
     printf("%f\n", result_float);
@@ -150,8 +153,8 @@ int main() {
     int myInt = 9.99;
     printf("%d\n", myInt);
 
-    int maxScore = 500;
-    int userScore = 423;
+    int   maxScore   = 500;
+    int   userScore  = 423;
     float percentage = (float)userScore / maxScore * 100.0;
     printf("User's percentage is %.2f\n", percentage);
 
@@ -160,11 +163,11 @@ int main() {
     printf("%d\n", MYNUM);
 
     const int MINUTESPERHOUR = 60;
-    const int MONTHSINYEAR = 12;
+    const int MONTHSINYEAR   = 12;
 
     // Below should be C Operators
     int myNum = 100 + 50;
-    int sum1 = 100 + 50;
+    int sum1  = 100 + 50;
     printf("The sum1 is %d.\n", sum1);
     int sum2 = sum1 + 250;
     printf("The sum2 is %d.\n", sum2);
@@ -198,7 +201,7 @@ int main() {
     printf("^= 3 of x is: %d\n", x ^= 3);
     x = 5;
     printf(">>= 3 of x is: %d\n", x >>= 3);
-    x = 5; // 5 = 101; 3 = 011; 5 <<= 3 = 101000
+    x = 5;  // 5 = 101; 3 = 011; 5 <<= 3 = 101000
     printf("<<= 3 of x is: %d\n", x <<= 3);
 
     x = 5;
@@ -211,13 +214,13 @@ int main() {
     printf("a || b: %d\n", a || b);
     printf("!a: %d\n", !a);
 
-    int result1 = 10 - 2 + 5;   // 13
-    int result2 = 10 - (2 + 5); // 3
+    int result1 = 10 - 2 + 5;    // 13
+    int result2 = 10 - (2 + 5);  // 3
     printf("result 1 is: %d\n", result1);
     printf("result 2 is: %d\n", result2);
 
     bool isProgrammingFun = true;
-    bool isFishTasty = false;
+    bool isFishTasty      = false;
     printf("Is programming fun: [%d]\n", isProgrammingFun);
     printf("Is fish tasty: [%d]\n", isFishTasty);
     printf("10 is bigger than 9: [%d]\n", 10 > 9);
@@ -225,22 +228,130 @@ int main() {
     printf("10 is equal to 15: [%d]\n", 10 == 15);
     printf("5 is equal to 55: [%d]\n", 5 == 55);
     bool isHamburgerTasty = true;
-    bool isPizzaTasty = true;
+    bool isPizzaTasty     = true;
     printf("Both Hamburger and Pizza are tasty: [%d]\n",
            isHamburgerTasty == isPizzaTasty);
 
     bool isGreater = x > y;
     printf("x is %d, and y is %d, and x is bigger than y: [%d]\n", x, y,
            isGreater);
-    int myAge = 25;
-    int votingAge = 18;
-    bool canVote = myAge >= votingAge;
-    if (canVote) {
-        printf("Old enough to vote!");
-    } else {
-        printf("Not old enough to vote!");
+    int  myAge     = 25;
+    int  votingAge = 18;
+    bool canVote   = myAge >= votingAge;
+    if (canVote)
+    {
+        printf("Old enough to vote!\n");
+    }
+    else
+    {
+        printf("Not old enough to vote!\n");
     }
     // Below should be C if..else
+    if (20 > 18)
+    {
+        printf("20 is greater than 18\n");
+    }
+
+    x = 20, y = 18;
+    if (x > y)
+    {
+        printf("x is greater than y\n");
+    }
+
+    isGreater = x > y;
+    if (isGreater)
+    {
+        printf("x is greater than y\n");
+    }
+
+    int time = 20;
+    if (time < 18)
+    {
+        printf("Good day\n");
+    }
+    else
+    {
+        printf("Good evening\n");
+    }
+
+    bool isDay = time < 18;
+    if (isDay)
+    {
+        printf("Good day\n");
+    }
+    else
+    {
+        printf("Good evening\n");
+    }
+
+    time = 16;
+    if (time < 12)
+    {
+        printf("Good morning\n");
+    }
+    else if (time < 18)
+    {
+        printf("Good day\n");
+    }
+    else
+    {
+        printf("Good evening\n");
+    }
+
+    time           = 16;
+    bool isMorning = time < 12;
+    isDay          = time < 18;
+
+    if (isMorning)
+    {
+        printf("Good morning\n");
+    }
+    else if (isDay)
+    {
+        printf("Good day\n");
+    }
+    else
+    {
+        printf("Good evening\n");
+    }
+
+    time = 20;
+    (time < 18) ? printf("Good day\n") : printf("Good evening\n");
+
+    a       = 10;
+    b       = 20;
+    int max = (a > b) ? a : b;
+    printf("The larger number is %d\n", max);
+
+    x = 15;
+    y = 25;
+    if (x > 10)
+    {
+        printf("x is greater than 10\n");
+        if (y > 20)
+        {
+            printf("y is also greater than 20\n");
+        }
+    }
+
+    int  age       = 20;
+    bool isCitizen = true;
+    if (age >= 18)
+    {
+        printf("Old enough to vote.\n");
+        if (isCitizen)
+        {
+            printf("And you are a citizen, so you can vote!\n");
+        }
+        else
+        {
+            printf("But you must be a citizen to vote.\n");
+        }
+    }
+    else
+    {
+        printf("Not old enough to vote.\n");
+    }  // logical operators
 
     return 0;
 }

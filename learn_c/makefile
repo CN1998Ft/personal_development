@@ -25,5 +25,7 @@ help:
 
 
 basic: basic/ basic/basic.c
+	@echo "*" > basic/.gitignore
+	@echo "!*.c" >> basic/.gitignore
 	$(CC) basic/basic.c -o basic/basic
 	@./basic/basic
