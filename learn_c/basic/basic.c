@@ -1,5 +1,190 @@
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
+
+void logical_operator()
+{
+    int a = 200;
+    int b = 33;
+    int c = 500;
+    if (a > b && c > a)
+    {
+        printf("Both conditions are true\n");
+    }
+    if (a > b || a > c)
+    {
+        printf("At least one condition is true\n");
+    }
+
+    a = 33;
+    b = 200;
+    if (!(a > b))
+    {
+        printf("a is NOT greater than b\n");
+    }
+
+    bool isLoggedIn = true;
+    bool isAdmin    = false;
+    int  securityLevel;
+
+    for (int iteration = 1; iteration < 4; ++iteration)
+    {
+        securityLevel = iteration;
+        if (isLoggedIn && (isAdmin || securityLevel <= 2))
+        {
+            printf("security level: [%d] Access granted\n", securityLevel);
+        }
+        else
+        {
+            printf("security level: [%d] Access denied\n", securityLevel);
+        }
+    }
+
+    int doorCode = 1337;
+    if (doorCode == 1337)
+    {
+        printf("Correct code.\nThe door is now open.\n");
+    }
+    else
+    {
+        printf("Wrong code.\nThe door remains closed.\n");
+    }
+
+    int myNum = 10;
+    if (myNum > 0)
+    {
+        printf("The value is a positive number.\n");
+    }
+    else if (myNum < 0)
+    {
+        printf("The value is a negative number.\n");
+    }
+    else
+    {
+        printf("The value is 0.\n");
+    }
+
+    int myAge     = 25;
+    int votingAge = 18;
+
+    if (myAge >= votingAge)
+    {
+        printf("Old enough to vote\n");
+    }
+    else
+    {
+        printf("Not old enough to vote.\n");
+    }
+
+    myNum = 5;
+    if (myNum % 2 == 0)
+    {
+        printf("%d is even.\n", myNum);
+    }
+    else
+    {
+        printf("%d is odd.\n", myNum);
+    }
+
+    int temperature = 30;
+    if (temperature < 0)
+    {
+        printf("It's freezing!\n");
+    }
+    else if (temperature < 20)
+    {
+        printf("It's cool.\n");
+    }
+    else
+    {
+        printf("It's warn.\n");
+    }
+
+    isLoggedIn    = true;
+    isAdmin       = false;
+    securityLevel = 3;
+
+    if (isLoggedIn && (isAdmin || securityLevel <= 2))
+    {
+        printf("Access granted\n");
+    }
+    else
+    {
+        printf("Access denied\n");
+    }
+}
+
+void switch_statement()
+{
+    int day = 4;
+    switch (day)
+    {
+    case 1:
+        printf("Monday");
+        break;
+    case 2:
+        printf("Tuesday");
+        break;
+    case 3:
+        printf("Wednesday");
+        break;
+    case 4:
+        printf("Thursday");
+        break;
+    case 5:
+        printf("Friday");
+        break;
+    case 6:
+        printf("Saturday");
+        break;
+    case 7:
+        printf("Sunday");
+        break;
+    default:
+        printf("Looking forward to the weekend\n");
+    }
+
+    day = 6;
+    switch (day)
+    {
+    case 6:
+    case 7:
+        printf("Weekend\n");
+    default:
+        printf("Weekday\n");
+    }
+}
+
+void while_loop()
+{
+    int i = 0;
+    while (i < 5)
+    {
+        printf("%d\n", i);
+        i++;
+    }
+
+    int countDown = 3;
+    while (countDown > 0)
+    {
+        printf("[[%d]]\n", countDown);
+        countDown--;
+    }
+    printf("GO!!!\n");
+    int i = 0;
+    do
+    {
+        printf("%d\n", i);
+        i++;
+    } while (i < 5);
+
+    int number;
+    do
+    {
+        printf("Enter a positive number: ");
+        scanf("%d", &number);
+    } while (number > 0);
+}
 
 int main()
 {
@@ -150,8 +335,8 @@ int main()
     float myFloat = 9;
     printf("%f", myFloat);
 
-    int myInt = 9.99;
-    printf("%d\n", myInt);
+    // int myInt = 9.99;
+    // printf("%d\n", myInt);
 
     int   maxScore   = 500;
     int   userScore  = 423;
@@ -352,6 +537,10 @@ int main()
     {
         printf("Not old enough to vote.\n");
     }  // logical operators
+
+    logical_operator();
+    switch_statement();
+    while_loop();
 
     return 0;
 }

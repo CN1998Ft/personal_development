@@ -11,6 +11,13 @@ else
 	endif
 endif
 
+BAT := $(shell command -v bat 2> /dev/null)
+ifeq ($(BAT),)
+	CAT := cat
+else
+	CAT := $(BAT)
+endif
+
 .PHONY: help basic
 
 # Help command
@@ -20,12 +27,23 @@ help:
 	@echo "make filename (without extension)"
 	@echo "For example, to compile basic.c."
 	@echo "Run: "
-	@echo "make basic"
+	@echo "make basic\n"
+	@echo "To initialise the project, Run: "
+	@echo "make init"
 	@echo "\n===================================HELP================================\n"
 
+init: makefile
+	@echo "*" > .gitignore
+	@echo "" >> .gitignore
+	@echo "#Exclude the folder to make the exclude specific files under the directory to work." >> .gitignore
+	@echo "!basic/" >> .gitignore
+	@echo "" >> .gitignore
+	@echo "!**/*.c" >> .gitignore
+	@echo "!makefile" >> .gitignore
+	@echo "!README.md" >> .gitignore
+	@echo "[Project initialised]"
+	$(CAT) .gitignore
 
 basic: basic/ basic/basic.c
-	@echo "*" > basic/.gitignore
-	@echo "!*.c" >> basic/.gitignore
 	$(CC) basic/basic.c -o basic/basic
 	@./basic/basic
