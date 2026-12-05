@@ -1,6 +1,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "../dynamic_array.h"
 
 void logical_operator()
 {
@@ -171,7 +172,7 @@ void while_loop()
         countDown--;
     }
     printf("GO!!!\n");
-    int i = 0;
+    i = 0;
     do
     {
         printf("%d\n", i);
@@ -184,6 +185,178 @@ void while_loop()
         printf("Enter a positive number: ");
         scanf("%d", &number);
     } while (number > 0);
+}
+
+void for_loop()
+{
+    int i;
+    for (i = 0; i < 5; i++)
+    {
+        printf("Inside the for loop: [%d]\n", i);
+    }
+
+    for (i = 0; i <= 10; i = i + 2)
+    {
+        printf("The second for loop: [%d]\n", i);
+    }
+
+    int sum = 0;
+
+    for (i = 1; i <= 5; i++)
+    {
+        sum = sum + i;
+    }
+    printf("Sum of the Numbers: [%d]\n", sum);
+
+    for (i = 5; i > 0; i--)
+    {
+        printf("Count down <<%d>>\n", i);
+    }
+
+    int j;
+    for (i = 1; i <= 2; ++i)
+    {
+        printf("The outer for loop: %d\n", i);
+        for (j = 1; j <= 3; ++j)
+        {
+            printf("The inner for loop: %d\n", j);
+        }
+    }
+
+    for (i = 1; i <= 3; i++)
+    {
+        for (j = 1; j <= 3; j++)
+        {
+            printf("%d ", i * j);
+        }
+        printf("\n");
+    }
+}
+
+void break_continues()
+{
+    int i;
+    for (i = 0; i < 10; i++)
+    {
+        if (i == 2)
+        {
+            continue;
+        }
+        if (i == 4)
+        {
+            break;
+        }
+        printf("%d\n", i);
+    }
+
+    i = 0;
+    while (i < 10)
+    {
+        if (i == 4)
+        {
+            // break;
+            i++;
+            continue;
+        }
+        printf("%d\n", i);
+        i++;
+    }
+
+    int myNumbers[] = {3, -1, 7, 0, 9};
+    int length      = sizeof(myNumbers) / sizeof(myNumbers[0]);
+    for (i = 0; i < length; i++)
+    {
+        if (myNumbers[i] < 0)
+        {
+            continue;
+        }
+        if (myNumbers[i] == 0)
+        {
+            break;
+        }
+        printf("%d\n", myNumbers[i]);
+    }
+}
+
+void c_array()
+{
+    int myNumbers[] = {25, 50, 75, 100};
+    myNumbers[0]    = 33;
+    printf("c_array: %d\n", myNumbers[0]);
+
+    int myArray[4];
+    myArray[0] = 25;
+    myArray[1] = 50;
+    myArray[2] = 75;
+    myArray[3] = 100.1f;
+    printf("The myArray[3] is %f\n", myArray[3]);
+
+    printf("The size of myArray is %zu\n", sizeof(myArray));
+    printf("The number of element inside of myArray is %lu\n",
+           sizeof(myArray) / sizeof(myArray[0]));
+
+    int i;
+    for (i = 0; i < 4; i++)
+    {
+        printf("%d\n", myArray[i]);
+    }
+
+    for (i = 0; i < (sizeof(myArray) / sizeof(myArray[0])); i++)
+    {
+        printf("%d\n", myArray[i]);
+    }
+
+    int ages[] = {20, 22, 18, 35, 48, 26, 87, 70};
+
+    float avg, sum = 0;
+
+    int length = sizeof(ages) / sizeof(ages[0]);
+
+    for (i = 0; i < length; i++)
+    {
+        sum += ages[i];
+    }
+    avg = sum / length;
+    printf("The average age is %.2f\n", avg);
+
+    int lowestAge = ages[0];
+    for (i = 0; i < length; i++)
+    {
+        if (ages[i] < lowestAge)
+        {
+            lowestAge = ages[i];
+        }
+    }
+    printf("The lowest age is: %d\n", lowestAge);
+
+    int matrix[2][3] = {{1, 4, 2}, {3, 6, 8}};
+    printf("The 0 2 element of the matrix is %d\n", matrix[0][2]);
+    printf("The 0 0 element of the matrix is %d\n", matrix[0][0]);
+    matrix[0][0] = 9;
+    printf("The changed 0 0 element of the matrix is %d\n", matrix[0][0]);
+
+    int j;
+    for (i = 0; i < 2; i++)
+    {
+        for (j = 0; j < 3; j++)
+        {
+            printf("The [%d][%d] element of the matrix is: %d\n", i, j,
+                   matrix[i][j]);
+        }
+    }
+}
+
+void dynamic_array(void)
+{
+    Numbers xs = {0};
+    for (int x = 0; x < 10; ++x)
+    {
+        da_append(xs, x);
+    }
+    for (size_t i = 0; i < xs.count; ++i)
+    {
+        printf("Inside dynamic array: %d\n", xs.items[i]);
+    }
 }
 
 int main()
@@ -540,7 +713,11 @@ int main()
 
     logical_operator();
     switch_statement();
-    while_loop();
+    // while_loop();
+    for_loop();
+    break_continues();
+    c_array();
+    dynamic_array();
 
     return 0;
 }
