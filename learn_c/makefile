@@ -39,6 +39,7 @@ init: makefile
 	@echo "!basic/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c" >> .gitignore
+	@echo "!**/*.h" >> .gitignore
 	@echo "!makefile" >> .gitignore
 	@echo "!README.md" >> .gitignore
 	@echo "[Project initialised]"

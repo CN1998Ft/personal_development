@@ -1,6 +1,9 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
 #include "../dynamic_array.h"
 
 void logical_operator()
@@ -357,6 +360,179 @@ void dynamic_array(void)
     {
         printf("Inside dynamic array: %d\n", xs.items[i]);
     }
+}
+
+void c_strings()
+{
+    char greetings[] = "Hello World!";
+
+    printf("\"From the c_string functions: %s\"\n", greetings);
+
+    greetings[0] = 'J';
+    printf("\"The MODIFIED c_string: %s\"\n", greetings);
+
+    char message[] = "Good to see you!";
+    char fname[]   = "John";
+    printf("The message size is: %zu\n", sizeof(message));
+    printf("%s %s\n", message, fname);
+    char temp[] = "Hello";
+    strncpy(message, temp, sizeof(temp));
+    printf("The updated message is: %s\n", message);
+    printf("The updated message size is: %zu\n", sizeof(message));
+    printf("The temp string size is: %zu\n", sizeof(temp));
+
+    // for (int i = 0; i < sizeof(message); i++)  // The old char after 5th element is still accessible with sizeof keep track of the actual size.
+    for (int i = 0; i < strlen(message); i++)
+    {
+        printf("The %d element is: %c\n", i, message[i]);
+    }
+
+    char carName[] = "Volvo";
+    int  length    = strlen(carName);
+
+    for (int i = 0; i < length; i++)
+    {
+        printf("%c\n", carName[i]);
+    }
+
+    char text[] = "We are the so-called \"Viking\" from the north.\n";
+    printf("%s", text);
+    char txt[] = "It\'s alright.\n";
+    printf("%s", txt);
+    char backslash[] = "The character \\ is called backslash.\n";
+    printf("%s", backslash);
+
+    char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    printf("%zu\n", strlen(alphabet));
+    printf("%zu\n", sizeof(alphabet));
+
+    char str1[20] = "Hello ";
+    char str2[]   = "World!";
+    strcat(str1, str2);
+    printf("%s\n", str1);
+
+    printf("%d\n", strcmp(str1, str2));
+    printf("%d\n", strcmp(str1, str1));
+
+    char c = '7';
+    if (isdigit(c))
+    {
+        printf("%c is a digit\n", c);
+    }
+    int x = digittoint(c);
+    printf("The %c is converted to int: %d\n", c, x);
+
+    char text1[] = "Room 42";
+    int  letters = 0;
+    int  digits  = 0;
+    for (int i = 0; i < strlen(text1); i++)
+    {
+        if (isalpha(text1[i]))
+        {
+            letters++;
+        }
+        else if (isdigit(text1[i]))
+        {
+            digits++;
+        }
+    }
+    printf("There are %d digits in text1\n", digits);
+    printf("There are %d letters in text1\n", letters);
+
+    for (int i = 0; i < strlen(greetings); i++)
+    {
+        greetings[i] = toupper(greetings[i]);
+    }
+    printf("The new greetings value is: %s\n", greetings);
+
+    char password[] = "Secret42";
+    int  hasUpper   = 0;
+    int  hasDigit   = 0;
+    for (int i = 0; i < strlen(password); i++)
+    {
+        if (isupper(password[i]))
+        {
+            hasUpper += 1;
+        }
+        else if (isdigit(password[i]))
+        {
+            hasDigit += 1;
+        }
+    }
+    if (hasUpper && hasDigit)
+    {
+        printf("The password is OK\n");
+    }
+    else if (hasUpper && !hasDigit)
+    {
+        printf("The password needs an uppercase letter and a digit,\n");
+        printf("Currently, the password lacks a digit.\n");
+    }
+    else if (!hasUpper && hasDigit)
+    {
+        printf("The password needs an uppercase letter and a digit\n");
+        printf("Currently, the password lacks uppercase letter.\n");
+    }
+    else
+    {
+        printf("The password needs an uppercase letter and a digit\n");
+        printf("Currently, the password lacks uppercase letter and a digit.\n");
+    }
+
+    char fruits[3][10] = {"Apple", "Banana", "Cherry"};
+    printf("%s\n", fruits[0]);
+    for (int i = 0; i < 3; i++)
+    {
+        printf("%s\n", fruits[i]);
+    }
+    int count = sizeof(fruits) / sizeof(fruits[0]);
+    for (int i = 0; i < count; i++)
+    {
+        printf("%s\n", fruits[i]);
+    }
+    printf("The strlen of the fruits is: %zu\n", strlen(fruits));
+    printf("The character at [1][0] is: %c\n", fruits[1][0]);
+    strcpy(fruits[0], "Mango");
+    printf("The updated first element in fruits array is: %s\n", fruits[0]);
+
+    char guests[4][20] = {"Liam", "Anja", "Jenny", "Olivia"};
+    char name[]        = "Jenny";
+    int  found         = 0;
+
+    for (int i = 0; i < sizeof(guests) / sizeof(guests[0]); i++)
+    {
+        if (strcmp(name, guests[i]))
+        {
+            found = 1;
+            break;
+        }
+    }
+    if (found)
+    {
+        printf("%s is on the guest list\n", name);
+    }
+    else
+    {
+        printf("%s is not on the guest list\n", name);
+    }
+}
+
+void c_input()
+{
+    int  myNum;
+    char myChar;
+    printf("Type a number AND a character and press enter: \n");
+    scanf("%d %c", &myNum, &myChar);
+    printf("Your number is: %d\n", myNum);
+    printf("Your character is: %c\n", myChar);
+    char firstName[30];
+    printf("Then your first name: \n");
+    scanf("%s", firstName);
+    printf("Hello %s\n", firstName);
+    char fullName[30];
+    printf("Type your full name: \n");
+    fgets(fullName, sizeof(fullName), stdin);
+    printf("Hello %s", fullName);
 }
 
 int main()
@@ -718,6 +894,8 @@ int main()
     break_continues();
     c_array();
     dynamic_array();
+    c_strings();
+    c_input();
 
     return 0;
 }
