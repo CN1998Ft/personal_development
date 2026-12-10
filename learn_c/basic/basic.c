@@ -535,6 +535,77 @@ void c_input()
     printf("Hello %s", fullName);
 }
 
+void c_pointer_memory()
+{
+    int  myNum = 43;
+    int *ptr   = &myNum;
+    printf("The value of myNum is: %i\n", myNum);
+    printf("The address of myNum is: %p\n", &myNum);
+    printf("The address of myNum by pointer is: %p\n", ptr);
+    printf("The value of myNum by pointer is: %d\n", *ptr);
+    *ptr = 50;
+    printf("The updated number is now: %d\n", myNum);
+
+    int myNumbers[4] = {25, 50, 75, 100};
+    for (int i = 0; i < 4; i++)
+    {
+        printf("The %d element of the array is: %d\n", i, myNumbers[i]);
+        printf("The %d element of the array address is: %p\n", i,
+               &myNumbers[i]);
+    }
+
+    int myInt;
+    printf("The size of int is: %zu\n", sizeof(myInt));
+    printf("The size of the array is: %zu\n", sizeof(myNumbers));
+    printf("The memory address of array: %p\n", myNumbers);
+    printf("The memory address of first element in array: %p\n", &myNumbers[0]);
+    printf("The first element in array: %d\n", *myNumbers);
+    printf("The second element in array: %d\n", *(myNumbers + 1));
+    printf("The third element in array: %d\n", *(myNumbers + 2));
+    // Change the value with pointer
+    *myNumbers       = 13;
+    *(myNumbers + 1) = 17;
+    for (int i = 0; i < 4; i++)
+    {
+        printf("The %d element of the array is: %d\n", i, *(myNumbers + i));
+    }
+
+    int  increment = 0;
+    int *pointer   = myNumbers;
+    while (increment < 4)
+    {
+        printf("%d\n", *pointer);
+        pointer++;
+        increment++;
+    }
+
+    int *start    = &myNumbers[1];
+    int *end      = &myNumbers[4];
+    int  distance = end - start;
+    printf("The array is [%d] apart\n", distance);
+
+    char  letters[] = "Hi";
+    int  *pi        = myNumbers;
+    char *pc        = letters;
+
+    printf("%p\n", pi);
+    printf("%p\n", pi + 1);
+    printf("%p\n", pi + 2);
+    printf("%p\n", pc);
+    printf("%p\n", pc + 1);
+}
+
+void c_pointer_pointer()
+{
+    int   myNum = 10;
+    int  *ptr   = &myNum;
+    int **pptr  = &ptr;
+    **pptr      = 15;
+    printf("myNum = %d\n", myNum);
+    printf("*ptr = %d\n", *ptr);
+    printf("**pptr = %d\n", **pptr);
+}
+
 int main()
 {
     printf("Hellow World!\nI'm Learning C now!\nAnd this is Awesome!\n");
@@ -895,7 +966,9 @@ int main()
     c_array();
     dynamic_array();
     c_strings();
-    c_input();
+    // c_input();
+    c_pointer_memory();
+    c_pointer_pointer();
 
     return 0;
 }
