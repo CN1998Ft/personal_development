@@ -1,5 +1,24 @@
 #include <stdio.h>
+#include <math.h>
 
+// Global scope
+int x = 10;
+
+// functions declaration
+void declare_function();
+
+int return_x_y(int x, int y);
+
+void outer_func();
+void inner_func();
+
+int sum(int k);
+
+void countdown(int n);
+
+int factorial(int n);
+
+// functions definition
 void myFunctions()
 {
     printf("I just got executed!\n");
@@ -44,6 +63,56 @@ float toCelsius(float fahrenheit)
     return (5.0 / 9.0) * (fahrenheit - 32.0);
 }
 
+int addTen(int *x)
+{
+    *x = *x + 10;
+    return 0;
+}
+
+int swap(int *a, int *b)
+{
+    *a = *a ^ *b;
+    *b = *a ^ *b;
+    *a = *a ^ *b;
+    return 0;
+}
+
+void minMax(int ages[], int length, int *min, int *max)
+{
+    *min = ages[0];
+    *max = ages[0];
+    for (int i = 1; i < length; i++)
+    {
+        if (ages[i] < *min)
+        {
+            *min = ages[i];
+        }
+        if (ages[i] > *max)
+        {
+            *max = ages[i];
+        }
+    }
+}
+
+void local_scope()
+{
+    int x = 5;
+    printf("The local scope of x is: %d\n", x);
+}
+
+void global_scope()
+{
+    printf("The global scope of x is: %d\n", x);
+}
+
+// inline functions: the compiler will copy the function code to the call place
+// rather than jumping to the function definition.
+
+static inline int add(int a, int b)
+{
+    return a + b;
+}
+
 int main()
 {
     printf("Hello world from functions.c\n");
@@ -76,5 +145,100 @@ int main()
     printf("Fahrenheit value is: %.2f\n", f_value);
     printf("The converted celsius value is: %.2f\n", celsius);
 
+    // Pass reference to the function
+    int myNum = 5;
+    addTen(&myNum);
+    printf("The updated myNum is: %d.\n", myNum);
+
+    int a = 10;
+    int b = 20;
+    printf("The a is: %d, and the b is: %d.\n", a, b);
+    swap(&a, &b);
+    printf("The swapped a is: %d, and the swapped b is: %d.\n", a, b);
+
+    int ages[] = {20, 22, 18, 35, 48, 26, 87, 70};
+    int lowest, highest;
+    minMax(ages, 8, &lowest, &highest);
+    printf("The highest age is: %d\n", highest);
+    printf("The lowest age is: %d\n", lowest);
+    local_scope();
+    // printf("The global scope of x is: %d\n", x);
+    global_scope();
+    declare_function();
+    printf("The declare and define function with sum of x and y: %d\n",
+           return_x_y(10, 12));
+
+    outer_func();
+
+    printf("The square root of 16 is: %d\n", (int)sqrt(16));
+    printf("The ceil of 1.4 is: %f\n", ceil(1.4));
+    printf("The floor of 1.4 is: %f\n", floor(1.4));
+    printf("The 4 to the power of 3 is: %f\n", pow(4, 3));
+
+    // Inline function call
+    printf("The inline function calling: %d\n", add(5, 3));
+
+    // recursion
+    printf("The sum of 1 + ... + 10 is: %d\n", sum(10));
+    printf("The countdown: \n");
+    countdown(5);
+
+    printf("The factorial of 5 is: %d\n", factorial(5));
+
     return 0;
+}
+
+// define the declared functions
+void declare_function()
+{
+    printf("The functions is first declared and then defined\n");
+}
+
+int return_x_y(int x, int y)
+{
+    return x + y;
+}
+
+void inner_func()
+{
+    printf("This is the inner function.\n");
+}
+
+void outer_func()
+{
+    printf("This is the outer function, will call the inner funciton:\n");
+    inner_func();
+}
+
+int sum(int k)
+{
+    if (k > 0)
+    {
+        return k + sum(k - 1);
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+void countdown(int n)
+{
+    if (n > 0)
+    {
+        printf("%d\n", n);
+        countdown(n - 1);
+    }
+}
+
+int factorial(int n)
+{
+    if (n > 1)
+    {
+        return n * factorial(n - 1);
+    }
+    else
+    {
+        return 1;
+    }
 }
