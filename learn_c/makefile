@@ -18,7 +18,7 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help basic functions
+.PHONY: help basic functions file
 
 # Help command
 help:
@@ -38,6 +38,7 @@ init: makefile
 	@echo "#Exclude the folder to make the exclude specific files under the directory to work." >> .gitignore
 	@echo "!basic/" >> .gitignore
 	@echo "!functions/" >> .gitignore
+	@echo "!file/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c" >> .gitignore
 	@echo "!**/*.h" >> .gitignore
@@ -54,5 +55,9 @@ func functions: functions/ functions/functions.c
 	$(CC) functions/functions.c -o functions/functions
 	@./functions/functions
 
+file: file/ file/file.c
+	$(CC) file/file.c -o file/file
+	@./file/file
+
 clean:
-	rm -rf basic/basic functions/functions .gitignore
+	rm -rf basic/basic functions/functions file/file file/*.txt .gitignore
