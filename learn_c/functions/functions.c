@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <math.h>
+#include <stdlib.h>
 
 // Global scope
 int x = 10;
@@ -17,6 +18,8 @@ int sum(int k);
 void countdown(int n);
 
 int factorial(int n);
+
+int add_p(int x, int y);
 
 // functions definition
 void myFunctions()
@@ -113,6 +116,75 @@ static inline int add(int a, int b)
     return a + b;
 }
 
+int add_p(int x, int y)
+{
+    return x + y;
+}
+
+void greetMorning()
+{
+    printf("Good morning!!!\n");
+}
+
+void greetEvening()
+{
+    printf("Good evening!!!\n");
+}
+
+void greetNight()
+{
+    printf("Good night!!!\n");
+}
+
+void greet(void (*func)())
+{
+    func();
+}
+
+void p_add(int a, int b)
+{
+    printf("Result of add is: %d\n", a + b);
+}
+
+void p_subtract(int a, int b)
+{
+    printf("Result of subtract is: %d\n", a - b);
+}
+
+void p_multiply(int a, int b)
+{
+    printf("Result of multiply is: %d\n", a * b);
+}
+
+void sayHello()
+{
+    printf("Hello from the callback!\n");
+}
+
+void runCallback(void (*callback)())
+{
+    printf("Before the callback function...\n");
+    callback();
+    printf("After calling the callback function.\n");
+}
+
+void addNumber(int a, int b)
+{
+    printf("The sum is: %d\n", a + b);
+}
+
+void calculate(void (*callback)(int, int), int x, int y)
+{
+    callback(x, y);
+}
+
+int compare(const void *a, const void *b)
+{
+    int x = *(int *)a;
+    int y = *(int *)b;
+    return x - y;
+}
+
 int main()
 {
     printf("Hello world from functions.c\n");
@@ -185,6 +257,47 @@ int main()
 
     printf("The factorial of 5 is: %d\n", factorial(5));
 
+    int (*ptr)(int, int) = add;
+    int result           = ptr(10, 15);
+    printf("the function pointer returns: %d\n", result);
+
+    greet(greetMorning);
+    greet(greetEvening);
+
+    void (*greetings[3])() = {greetMorning, greetEvening, greetNight};
+    for (int i = 0; i < 3; i++)
+    {
+        greetings[i]();
+    }
+
+    int choice, x = 10, y = 5;
+
+    void (*operation[3])(int, int) = {p_add, p_subtract, p_multiply};
+    printf("x = %d, y = %d\n", x, y);
+    printf("Choose an operation:\n");
+    printf("1: add\n2: subtract\n3: mutiply\n");
+    scanf("%d", &choice);
+    if (choice <= 3 && choice > 0)
+    {
+        operation[--choice](x, y);
+    }
+    else
+    {
+        printf("Operation not available!\n");
+    }
+
+    runCallback(sayHello);
+
+    calculate(addNumber, 5, 3);
+
+    int numbers[] = {5, 2, 9, 1, 7};
+    int size      = sizeof(numbers) / sizeof(numbers[0]);
+    qsort(numbers, size, sizeof(int), compare);
+    for (int i = 0; i < size; i++)
+    {
+        (i == size - 1) ? printf("%d\n", numbers[i])
+                        : printf("%d ", numbers[i]);
+    }
     return 0;
 }
 
