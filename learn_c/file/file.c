@@ -18,17 +18,35 @@ bool write_to_file(FILE *fptr)
     strlcat(string, string2, size_total);
     printf("%s", string);
     fprintf(fptr, "%s", string);
-    fclose(fptr);
+    printf("The first ever character of the string is: %c\n", string[0]);
+    printf("The total length of the strings are: %d\n", size_total);
     return true;
 }
 
-void append_to_file(FILE *fptr);
+bool append_to_file(FILE *fptr)
+{
+    fprintf(fptr,
+            "This is the last line of text which is appended to the file.\n");
+    return true;
+}
 
 int main()
 {
     FILE *fptr;
     fptr = fopen(FILENAME, "w");
-    bool written_to_file;
-    written_to_file = write_to_file(fptr);
-    printf("The size of bool is: %zu\n", sizeof(written_to_file));
+    bool written_success;
+    written_success = write_to_file(fptr);
+    fclose(fptr);
+    printf("The size of bool is: %zu\n", sizeof(written_success));
+    printf("The file is written to: %s\n",
+           written_success == 1 ? "true" : "false");
+
+    fptr = fopen(FILENAME, "a");
+    bool append_success;
+    append_success = append_to_file(fptr);
+    fclose(fptr);
+    printf("The file is appended to: %s\n",
+           append_success == 1 ? "true" : "false");
+
+    return 0;
 }
