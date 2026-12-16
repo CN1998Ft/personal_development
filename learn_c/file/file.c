@@ -30,6 +30,51 @@ bool append_to_file(FILE *fptr)
     return true;
 }
 
+void read_from_file(char *filename, int string_length, char *string)
+{
+    // [!TODO]: Read from file
+    // Only read the first line for now.
+    // Try to come up with something which not only read the first line but
+    // keep increase the size of the string
+    FILE *fptr = fopen(filename, "r");
+    fgets(string, string_length, fptr);
+    fclose(fptr);
+}
+
+void good_practice(char *filename)
+{
+    FILE *fptr = fopen(filename, "r");
+    if (fptr == NULL)
+    {
+        printf("Warning, the file cannot be opened!\n");
+    }
+    else
+    {
+        char string[200];
+        fgets(string, 200, fptr);
+        printf("%s", string);
+        fclose(fptr);
+    }
+}
+
+void good_practice_2(char *filename)
+{
+    FILE *fptr = fopen(filename, "r");
+    char  string[200];
+    if (fptr != NULL)
+    {
+        printf("==============Inside good practice two==========\n");
+        while (fgets(string, 200, fptr))
+            printf("%s", string);
+        fclose(fptr);
+        printf("==============end of good practice two==========\n");
+    }
+    else
+    {
+        printf("Not able to open the file!\n");
+    }
+}
+
 int main()
 {
     FILE *fptr;
@@ -47,6 +92,14 @@ int main()
     fclose(fptr);
     printf("The file is appended to: %s\n",
            append_success == 1 ? "true" : "false");
+
+    good_practice(FILENAME);
+    good_practice_2(FILENAME);
+
+    // This is my TODO
+    char string[200];
+    read_from_file(FILENAME, 200, string);
+    printf("%s", string);
 
     return 0;
 }
