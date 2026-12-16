@@ -4,6 +4,12 @@
 
 char FILENAME[] = "file/file_tutorial.txt";
 
+typedef struct
+{
+    int   length;
+    char *string;
+} dynamic_string;
+
 bool write_to_file(FILE *fptr)
 {
     fprintf(fptr, "Written by file/file.c\nOther text\n");
@@ -37,6 +43,19 @@ void read_from_file(char *filename, int string_length, char *string)
     // Try to come up with something which not only read the first line but
     // keep increase the size of the string
     FILE *fptr = fopen(filename, "r");
+    if (fptr != NULL)
+    {
+        printf("The strlen of the string is: %zu\n", strlen(string));
+        printf(
+            "The sizeof of the string is: %zu\n",
+            sizeof(
+                string));  // This will only return the size of the char pointer, which is 8 bytes.
+        for (int i = 0; i < strlen(string); i++)
+        {
+            printf("The character of string[%d] is: [%c]\n", i, string[i]);
+        }
+        return;
+    }
     fgets(string, string_length, fptr);
     fclose(fptr);
 }
@@ -97,7 +116,7 @@ int main()
     good_practice_2(FILENAME);
 
     // This is my TODO
-    char string[200];
+    char string[200] = "Hello motor";
     read_from_file(FILENAME, 200, string);
     printf("%s", string);
 
