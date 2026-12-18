@@ -18,7 +18,7 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help basic functions file
+.PHONY: help basic func functions file struct structure
 
 # Help command
 help:
@@ -39,9 +39,11 @@ init: makefile
 	@echo "!basic/" >> .gitignore
 	@echo "!functions/" >> .gitignore
 	@echo "!file/" >> .gitignore
+	@echo "!structure/" >> .gitignore
+	@echo "!dumpfile/" >> .gitignore
 	@echo "" >> .gitignore
-	@echo "!**/*.c" >> .gitignore
-	@echo "!**/*.h" >> .gitignore
+	@echo "!**/*.c*" >> .gitignore
+	@echo "!**/*.h*" >> .gitignore
 	@echo "!makefile" >> .gitignore
 	@echo "!README.md" >> .gitignore
 	@echo "[Project initialised]"
@@ -59,5 +61,9 @@ file: file/ file/file.c
 	$(CC) file/file.c -o file/file
 	@./file/file
 
+struct structure:
+	$(CC) structure/structure.c -o structure/structure
+	@./structure/structure
+
 clean:
-	rm -rf basic/basic functions/functions file/file file/*.txt .gitignore
+	rm -rf basic/basic functions/functions file/file file/*.txt
