@@ -169,6 +169,16 @@ void learn_union()
            sizeof(u1));
 }
 
+int add(int a, int b)
+{
+    return a + b;
+};
+
+int multiply(int a, int b)
+{
+    return a * b;
+}
+
 void learn_typedef()
 {
     typedef float Temperature;
@@ -185,14 +195,63 @@ void learn_typedef()
 
     typedef struct
     {
-        char brand[30];
-        int  year;
+        char firstName[20];
+        char lastName[20];
+    } Owner;
+
+    typedef struct
+    {
+        char  brand[30];
+        int   year;
+        Owner owner;
     } Car;
+
+    typedef struct
+    {
+        char name[30];
+        Car  featuredCar;
+    } Dealership;
 
     struct Car car1 = {"BMW", 2000};
     Car        car2 = {"Ford", 1969};
     printf("[%s]: %d\n", car1.brand, car1.year);
     printf("[%s]: %d\n", car2.brand, car2.year);
+
+    Owner      person = {"John", "Doe"};
+    Car        car3   = {"Toyota", 2010, person};
+    Dealership dealer = {"City Motors", car3};
+    printf("DealerShip: %s\n", dealer.name);
+    printf("Featured Car: %s (%d), owned by %s %s\n", dealer.featuredCar.brand,
+           dealer.featuredCar.year, dealer.featuredCar.owner.firstName,
+           dealer.featuredCar.owner.lastName);
+
+    typedef int (*Operation)(int, int);
+    Operation op = add;
+    printf("%d\n", op(5, 3));
+    op = multiply;
+    printf("%d\n", op(5, 3));
+}
+
+void struct_aligment_padding()
+{
+    struct Example
+    {
+        int           a;  // 4 bytes
+        long long int b;  // 8 bytes
+        char          c;  // 1 bytes
+    };
+
+    union U
+    {
+        int           a;  // 4 bytes
+        long long int b;  // 8 bytes
+        char          c;  // 1 bytes
+    };
+    // Each element is set to the size of the largest element for alignment and padding.
+    printf("The size of the struct Example struct is: %zu\n",
+           sizeof(struct Example));
+    // choose the largest element
+    printf("The size of the union is: %zu\n", sizeof(union U));
 }
 
 int main()
@@ -210,5 +269,8 @@ int main()
     learn_union();
 
     learn_typedef();
+
+    struct_aligment_padding();
+
     return 0;
 }

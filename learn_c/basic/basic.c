@@ -419,8 +419,10 @@ void c_strings()
     {
         printf("%c is a digit\n", c);
     }
+#ifdef __APPLE__
     int x = digittoint(c);
     printf("The %c is converted to int: %d\n", c, x);
+#endif
 
     char text1[] = "Room 42";
     int  letters = 0;
