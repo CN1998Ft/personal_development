@@ -18,7 +18,7 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help basic func functions file struct structure
+.PHONY: help init basic func functions file struct structure enums
 
 # Help command
 help:
@@ -40,6 +40,7 @@ init: makefile
 	@echo "!functions/" >> .gitignore
 	@echo "!file/" >> .gitignore
 	@echo "!structure/" >> .gitignore
+	@echo "!enums/" >> .gitignore
 	@echo "!dumpfile/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c*" >> .gitignore
@@ -64,6 +65,10 @@ file: file/ file/file.c
 struct structure:
 	$(CC) structure/structure.c -o structure/structure
 	@./structure/structure
+
+enums:
+	$(CC) enums/enums.c -o enums/enums
+	@./enums/enums
 
 clean:
 	rm -rf basic/basic functions/functions file/file file/*.txt
