@@ -1,13 +1,16 @@
 # Choose compiler based on the OS
 ifeq ($(OS),Windows_NT)
-	CC = cl.exe
+	CC := cl.exe
+	CXX := cl.exe
 else
 	UNAME_S := $(shell uname -s)
 	ifeq ($(UNAME_S),Darwin)
-		CC = clang
+		CC := clang
+		CXX := clang++
 	endif
 	ifeq ($(UNAME_S),Linux)
-		CC = gcc
+		CC := gcc
+		CXX := g++
 	endif
 endif
 
@@ -18,7 +21,7 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help init basic func functions file struct structure enums
+.PHONY: help init basic func functions file struct structure enums memory mem
 
 # Help command
 help:
@@ -33,6 +36,7 @@ help:
 	@echo "\n===================================HELP================================\n"
 
 init: makefile
+	@$(shell [[ ! -d ./memory ]] && mkdir ./memory)
 	@echo "*" > .gitignore
 	@echo "" >> .gitignore
 	@echo "#Exclude the folder to make the exclude specific files under the directory to work." >> .gitignore
@@ -41,6 +45,7 @@ init: makefile
 	@echo "!file/" >> .gitignore
 	@echo "!structure/" >> .gitignore
 	@echo "!enums/" >> .gitignore
+	@echo "!memory/" >> .gitignore
 	@echo "!dumpfile/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c*" >> .gitignore
@@ -69,6 +74,10 @@ struct structure:
 enums:
 	$(CC) enums/enums.c -o enums/enums
 	@./enums/enums
+
+mem memory: memory/memory.c
+	$(CC) memory/memory.c -o memory/memory
+	@./memory/memory
 
 clean:
 	rm -rf basic/basic functions/functions file/file file/*.txt
