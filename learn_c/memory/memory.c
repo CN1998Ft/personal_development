@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void memory()
 {
@@ -84,6 +85,135 @@ void reallocate_memory()
     free(ptr1);
 }
 
+int deallocate_memory()
+{
+    int *ptr;
+    ptr = malloc(sizeof(*ptr));
+    if (ptr == NULL)
+    {
+        printf("Unable to allocate memory");
+        return 1;
+    }
+    *ptr = 20;
+
+    printf("integre value: %d\n", *ptr);
+    free(ptr);
+    ptr = NULL;
+
+    // memory leak
+    int x = 5;
+    ptr   = calloc(2, sizeof(*ptr));
+    ptr   = &x;
+
+    ptr = malloc(sizeof(*ptr));
+    ptr = realloc(ptr, 2 * sizeof(*ptr));
+    return 0;
+}
+
+void struct_memory()
+{
+    struct Car
+    {
+        char brand[50];
+        int  year;
+    };
+
+    struct Car *ptr = malloc(sizeof(struct Car));
+    if (ptr == NULL)
+    {
+        printf("The memory allocation failed!\n");
+    }
+    strcpy(ptr->brand, "Honda");
+    ptr->year = 2022;
+    printf("The brand: %s\n", ptr->brand);
+    printf("The year: %d\n", ptr->year);
+    free(ptr);
+
+    ptr = calloc(3, sizeof(struct Car));
+    strcpy(ptr->brand, "Ford");
+    ptr->year = 2015;
+    strcpy(ptr[1].brand, "BMW");
+    ptr[1].year = 2018;
+    strcpy(ptr[2].brand, "Volvo");
+    ptr[2].year = 2023;
+    // grow array with realloc
+    int         newCount = 4;
+    struct Car *tmp      = realloc(ptr, newCount * sizeof(struct Car));
+    if (tmp == NULL)
+    {
+        printf("the realloc failed\n");
+    }
+    else
+    {
+        ptr = tmp;
+    }
+    strcpy(ptr[3].brand, "Kia");
+    ptr[3].year = 2022;
+
+    for (int i = 0; i < newCount; i++)
+    {
+        printf("The car name is: %s, and year: %d\n", ptr[i].brand,
+               ptr[i].year);
+    }
+    free(ptr);
+}
+
+struct list
+{
+    int *data;
+    int  numItems;
+    int  size;
+};
+
+void addToList(struct list *myList, int item)
+{
+    if (myList->numItems == myList->size)
+    {
+        int  newSize = myList->size + 10;
+        int *temp    = realloc(myList->data, newSize * sizeof(myList->data));
+        if (temp == NULL)
+        {
+            printf("the memory resize failed\n");
+            return;
+        }
+        myList->data = temp;
+        myList->size = newSize;
+    }
+    myList->data[myList->numItems] = item;
+    myList->numItems++;
+}
+
+void memory_example()
+{
+    struct list myList;
+    int         amount;
+    int         i, j;
+
+    myList.numItems = 0;
+    myList.size     = 10;
+    myList.data     = malloc(myList.size * sizeof(int));
+
+    if (myList.data == NULL)
+    {
+        printf("the memory allocation failed at: %d", __LINE__);
+        return;
+    }
+
+    amount = 44;
+    for (i = 0; i < amount; i++)
+    {
+        addToList(&myList, i + 1);
+    }
+    for (j = 0; j < myList.numItems; j++)
+    {
+        printf("%d ", myList.data[j]);
+        if (j == myList.numItems - 1)
+            printf("\n");
+    }
+    free(myList.data);
+    myList.data = NULL;
+}
+
 int main()
 {
     memory();
@@ -93,6 +223,13 @@ int main()
     access_memory();
 
     reallocate_memory();
+
+    int return_code = deallocate_memory();
+    printf("The return code for deallocate_memory is: %d\n", return_code);
+
+    struct_memory();
+
+    memory_example();
 
     return 0;
 }
