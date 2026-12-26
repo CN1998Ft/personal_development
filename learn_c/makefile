@@ -21,7 +21,7 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help init basic func functions file struct structure enums memory mem error
+.PHONY: help init basic func functions file struct structure enums memory mem error more
 
 # Help command
 help:
@@ -38,6 +38,7 @@ help:
 init: makefile
 	@$(shell [[ ! -d ./memory ]] && mkdir ./memory)
 	@$(shell [[ ! -d ./error ]] && mkdir ./error)
+	@$(shell [[ ! -d ./more ]] && mkdir ./more)
 	@echo "*" > .gitignore
 	@echo "" >> .gitignore
 	@echo "#Exclude the folder to make the exclude specific files under the directory to work." >> .gitignore
@@ -48,6 +49,7 @@ init: makefile
 	@echo "!enums/" >> .gitignore
 	@echo "!memory/" >> .gitignore
 	@echo "!error/" >> .gitignore
+	@echo "!more/" >> .gitignore
 	@echo "!dumpfile/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c*" >> .gitignore
@@ -84,6 +86,10 @@ mem memory: memory/memory.c
 err error: error/error.c
 	$(CC) -g -Wall error/error.c -o error/error
 	@./error/error
+
+more: more/more.c
+	$(CC) -g -Wall more/more.c -o more/more
+	@./more/more
 
 clean:
 	rm -rf basic/basic functions/functions file/file file/*.txt
