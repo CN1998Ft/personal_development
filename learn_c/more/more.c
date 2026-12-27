@@ -3,6 +3,7 @@
 #include <stdlib.h>
 // Unity build
 #include "calc.c"
+#include <stdint.h>
 
 void time1()
 {
@@ -91,6 +92,54 @@ void extern_keyword()
 }
 #endif
 
+void bitwise_op()
+{
+    int a = 6;  // 0110
+    int b = 3;  // 0011
+
+    int result = a & b;
+    printf("AND Result: %d\n", result);
+    printf("OR result: %d\n", a | b);
+    printf("XOR result: %d\n", a ^ b);
+    printf("NOT result: %d\n", ~a);
+    printf("Left Shift result of %d: %d\n", a, a << b);
+    a = 12;
+    printf("Right Shift result of %d: %d\n", a, a >> b);
+#define READ  1
+#define WRITE 2
+#define EXEC  4
+    int permission = READ | WRITE;
+    printf("permission in binary: %d\n", permission);
+    if (permission & READ)
+    {
+        printf("Read allowed: %d\n", permission & READ);
+    }
+    if (permission & WRITE)
+    {
+        printf("Write allowed: %d\n", permission & WRITE);
+    }
+    if (!(permission & EXEC))
+    {
+        printf("No execute allowed: %d\n", permission & EXEC);
+    }
+}
+
+void fixed_width_integer()
+{
+    int8_t  a = 100;
+    int16_t b = 3000;
+    int32_t c = 2000000;
+    int64_t d = 9000000000;
+    printf("%d ", a);
+    printf("%d ", b);
+    printf("%d ", c);
+    printf("%lld\n", d);
+
+    uint8_t battery = 87;
+    printf("Battery level is %u out of 100\n", battery);
+    printf("The a is %c\n", a);
+}
+
 int main()
 {
     time1();
@@ -108,6 +157,10 @@ int main()
 #ifdef EXTERN
     extern_keyword();
 #endif
+
+    bitwise_op();
+
+    fixed_width_integer();
 
     return 0;
 }
