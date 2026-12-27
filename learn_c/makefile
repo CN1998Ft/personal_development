@@ -21,7 +21,8 @@ else
 	CAT := $(BAT)
 endif
 
-.PHONY: help init basic func functions file struct structure enums memory mem error more
+.PHONY: help init basic func functions file struct structure enums memory mem
+.PHONY: error more dsa
 
 # Help command
 help:
@@ -50,6 +51,7 @@ init: makefile
 	@echo "!memory/" >> .gitignore
 	@echo "!error/" >> .gitignore
 	@echo "!more/" >> .gitignore
+	@echo "!dsa/" >> .gitignore
 	@echo "!dumpfile/" >> .gitignore
 	@echo "" >> .gitignore
 	@echo "!**/*.c*" >> .gitignore
@@ -90,6 +92,10 @@ err error: error/error.c
 more: more/more.c
 	$(CC) -g -Wall more/more.c -o more/more
 	@./more/more
+
+dsa: dsa/dsa.c
+	$(CC) -g -Wall dsa/dsa.c -o dsa/dsa
+	@./dsa/dsa
 
 clean:
 	rm -rf basic/basic functions/functions file/file file/*.txt
