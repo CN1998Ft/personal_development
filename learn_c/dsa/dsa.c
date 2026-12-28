@@ -1,4 +1,14 @@
 #include <stdio.h>
+#include <stdlib.h>
+
+void printArray(int arr[], int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
 
 // dsa implementation
 int linear_search(int arr[], int length, int value)
@@ -36,6 +46,38 @@ int binary_search(int arr[], int length, int value)
         }
     }
     return -1;
+}
+
+void bubble_sort(int arr[], int length)
+{
+    printf("Start: ");
+    printArray(arr, length);
+    for (int i = 0; i < length - 1; i++)
+    {
+        int swapped = 0;
+        for (int j = 0; j < length - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                arr[j] ^= arr[j + 1];
+                arr[j + 1] ^= arr[j];
+                arr[j] ^= arr[j + 1];
+                swapped = 1;
+            }
+        }
+        printf("Pass %d: ", i + 1);
+        printArray(arr, length);
+        if (swapped == 0)
+        {
+            printf("No swap, so the array is already sorted!.\n");
+            break;
+        }
+    }
+}
+
+int compare(const void *a, const void *b)
+{
+    return (*(int *)a - *(int *)b);
 }
 
 // use case
@@ -85,6 +127,25 @@ void use_binary()
     }
 }
 
+void use_bubble()
+{
+    int numbers[] = {5, 3, 8, 1, 4};
+    int length    = sizeof(numbers) / sizeof(numbers[0]);
+    bubble_sort(numbers, length);
+}
+
+void use_qsort()
+{
+    int numbers[] = {64, 25, 12, 22, 11};
+    int length    = sizeof(numbers) / sizeof(numbers[0]);
+    qsort(numbers, length, sizeof(int), compare);
+    for (int i = 0; i < length; i++)
+    {
+        printf("%d ", numbers[i]);
+    }
+    printf("\n");
+}
+
 int main()
 {
     highest_score();
@@ -92,6 +153,10 @@ int main()
     use_linear();
 
     use_binary();
+
+    use_bubble();
+
+    use_qsort();
 
     return 0;
 }
