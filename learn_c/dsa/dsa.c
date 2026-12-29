@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void printArray(int arr[], int length)
 {
@@ -80,6 +81,46 @@ int compare(const void *a, const void *b)
     return (*(int *)a - *(int *)b);
 }
 
+#define MAX 5
+int  top = -1;
+void push(int stack[], int value)
+{
+    if (top == MAX - 1)
+    {
+        printf("Stack is full\n");
+        return;
+    }
+    top++;
+    stack[top] = value;
+}
+
+int pop(int stack[])
+{
+    if (top == -1)
+    {
+        printf("Stack is empty\n");
+        return -1;
+    }
+    int value = stack[top];
+    top--;
+    return value;
+}
+
+int peek(int stack[])
+{
+    if (top == -1)
+    {
+        printf("Stack is empty\n");
+        return -1;
+    }
+    return stack[top];
+}
+
+int isEmpty()
+{
+    return top == -1;
+}
+
 // use case
 void highest_score()
 {
@@ -146,6 +187,76 @@ void use_qsort()
     printf("\n");
 }
 
+void stack_demo()
+{
+    int stack[5];
+    int top = -1;
+    top++;
+    stack[top] = 10;
+    top++;
+    stack[top] = 20;
+    top++;
+    stack[top] = 30;
+    printf("Top item: %d\n", stack[top]);
+    printf("Popped item: %d\n", stack[top]);
+    top--;
+    printf("Top item now: %d\n", stack[top]);
+}
+
+void use_stack()
+{
+    int array[MAX];
+    push(array, 10);
+    push(array, 20);
+    push(array, 30);
+    printf("Top item: %d\n", peek(array));
+    while (!isEmpty())
+    {
+        printf("Popped item: %d\n", pop(array));
+    }
+}
+
+void stack_overflow()
+{
+    int array[MAX];
+    top = -1;
+    push(array, 1);
+    push(array, 2);
+    push(array, 3);
+    push(array, 4);
+    push(array, 5);
+    push(array, 6);
+
+    pop(array);
+    pop(array);
+    pop(array);
+    pop(array);
+    pop(array);
+    pop(array);
+}
+
+void stack_example()
+{
+    char word[] = "HELLO";
+    int  length = strlen(word);
+    char stack[20];
+    int  top = -1;
+
+    for (int i = 0; i < length; i++)
+    {
+        top++;
+        stack[top] = word[i];
+    }
+
+    printf("Reversed: ");
+    while (top != -1)
+    {
+        printf("%c", stack[top]);
+        top--;
+    }
+    printf("\n");
+}
+
 int main()
 {
     highest_score();
@@ -157,6 +268,14 @@ int main()
     use_bubble();
 
     use_qsort();
+
+    stack_demo();
+
+    use_stack();
+
+    stack_overflow();
+
+    stack_example();
 
     return 0;
 }
