@@ -4,6 +4,7 @@
 > The previous learning plan is too ambitious and has no focus on what I want to
 > do. It will probably lead me to no where, as I will lose interest and be too
 > exhausted. Therefore, this new learning plan is made.
+> Some chat with AI can be found in [here](./.ai_supplement.md)
 
 - [ ] Finish ["Build Your Own Lisp"][1]
 

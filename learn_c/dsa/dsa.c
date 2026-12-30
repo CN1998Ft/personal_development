@@ -121,6 +121,49 @@ int isEmpty()
     return top == -1;
 }
 
+int  front = 0;
+int  rear  = -1;
+int  count = 0;
+void enqueue(int queue[], int value)
+{
+    if (count == MAX)
+    {
+        printf("Queue is full!\n");
+        return;
+    }
+    rear        = (rear + 1) % MAX;
+    queue[rear] = value;
+    count++;
+}
+
+int dequeue(int queue[])
+{
+    if (count == 0)
+    {
+        printf("Queue is empty\n");
+        return -1;
+    }
+    int value = queue[front];
+    front     = (front + 1) % MAX;
+    count--;
+    return value;
+}
+
+int peek_queue(int queue[])
+{
+    if (count == 0)
+    {
+        printf("Queue is empty\n");
+        return -1;
+    }
+    return queue[front];
+}
+
+int isEmpty_queue()
+{
+    return count == 0;
+}
+
 // use case
 void highest_score()
 {
@@ -203,6 +246,23 @@ void stack_demo()
     printf("Top item now: %d\n", stack[top]);
 }
 
+void queue_demo()
+{
+    int queue[5];
+    int front = 0;
+    int rear  = -1;
+
+    rear++;
+    queue[rear] = 10;
+    rear++;
+    queue[rear] = 20;
+    rear++;
+    queue[rear] = 30;
+    printf("Dequeued: %d\n", queue[front]);
+    front++;
+    printf("Front item now: %d\n", queue[front]);
+}
+
 void use_stack()
 {
     int array[MAX];
@@ -257,6 +317,33 @@ void stack_example()
     printf("\n");
 }
 
+void use_queue()
+{
+    int queue[MAX];
+    enqueue(queue, 10);
+    enqueue(queue, 20);
+    enqueue(queue, 30);
+    printf("Front item: %d\n", peek_queue(queue));
+    while (!isEmpty_queue())
+    {
+        printf("Dequeued: %d\n", dequeue(queue));
+    }
+}
+
+void queue_example()
+{
+    int queue[3];
+    enqueue(queue, 1);
+    enqueue(queue, 2);
+    enqueue(queue, 3);
+    for (int turn = 1; turn <= 7; turn++)
+    {
+        int player = dequeue(queue);
+        printf("Turn %d: Player %d\n", turn, player);
+        enqueue(queue, player);
+    }
+}
+
 int main()
 {
     highest_score();
@@ -276,6 +363,12 @@ int main()
     stack_overflow();
 
     stack_example();
+
+    queue_demo();
+
+    use_queue();
+
+    queue_example();
 
     return 0;
 }
